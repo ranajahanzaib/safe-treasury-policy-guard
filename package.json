@@ -1,0 +1,16 @@
+{
+  "name": "safe-treasury-policy-guard",
+  "private": true,
+  "packageManager": "pnpm@10.6.3",
+  "scripts": {
+    "dev": "pnpm --filter dashboard dev",
+    "build": "pnpm --filter dashboard build",
+    "lint": "pnpm --filter dashboard lint",
+    "typecheck": "pnpm --filter dashboard typecheck",
+    "test": "pnpm --filter dashboard test",
+    "test:e2e": "pnpm --filter dashboard test:e2e"
+  },
+  "devDependencies": {
+    "prettier": "3.10.3"
+  }
+}

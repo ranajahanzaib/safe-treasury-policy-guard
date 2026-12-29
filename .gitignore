@@ -1,87 +1,40 @@
-# See https://help.github.com/articles/ignoring-files/ for more about ignoring files.
-
 # Dependencies
-node_modules
-test/node_modules
-.pnp
-.pnp.js
-.pnpm-store
+node_modules/
+.pnpm-store/
+.pnp.*
 
-# Testing
-coverage
-.nyc_output
-test/**/out*
-test/**/next-env.d.ts
-.DS_Store
-e2e-tests
-test/tmp/**
-
-
-# Production
-build
-dist
-.next
-target
-.out
-
-# Editors
-**/.idea
-**/.#*
-
-# Examples
-examples/**/out
-examples/**/.env*.local
-
-pr-stats.md
-test-timings.json
-
-# Vercel
-.vercel
-.now
-
-# Cache
+# Build and test outputs
+.next/
+out/
+dist/
+build/
+coverage/
+.nyc_output/
+playwright-report/
+test-results/
 *.tsbuildinfo
-.cache
+contracts/lib/
+contracts/cache/
+contracts/broadcast/
+contracts/deployments/31337.json
+apps/dashboard/next-env.d.ts
+.wrangler/
 
-# Misc
-.DS_Store
+# Environment files and signing material
 .env
-.env.local
-.env.development.local
-.env.test.local
-.env.production.local
-
-# Logs
+.env.*
+!.env.example
+*.pem
+*.key
+*.p12
+*.pfx
+*.keystore
 *.log
-pids
-*.cpuprofile
-npm-debug.log*
-yarn-debug.log*
-yarn-error.log*
 
-
-# Firebase
-.firebase
-
-# Flutter
-.dart_tool
-.idea
-.pub-cache
-.packages
-
-# Comment following line if you'd like to commit and push google-services.json to GitHub
-*google-services.json
-
-# Python
-venv/
-__pycache__/
-*.py[cod]
-*.db
-*.egg-info/
-.pytest_cache/
-.ruff_cache/
-.mypy_cache/
-.coverage
-htmlcov/
-
+# Local files
+.DS_Store
+.idea/
+.vscode/
+.cache/
+.vercel/
 PLAN.md
