@@ -1,0 +1,15 @@
+{
+  "name": "@treasuryguard/ui",
+  "version": "0.1.0",
+  "private": true,
+  "exports": "./src/button.tsx",
+  "dependencies": {
+    "class-variance-authority": "0.7.1",
+    "clsx": "2.1.1",
+    "tailwind-merge": "3.7.3",
+    "react": "19.3.1"
+  },
+  "devDependencies": {
+    "@types/react": "19.3.4"
+  }
+}
