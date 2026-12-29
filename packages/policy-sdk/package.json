@@ -1,0 +1,18 @@
+{
+  "name": "@treasuryguard/policy-sdk",
+  "version": "0.1.0",
+  "private": true,
+  "dependencies": {
+    "viem": "2.58.14",
+    "zod": "4.6.7",
+    "@treasuryguard/chain-config": "workspace:*"
+  },
+  "exports": {
+    ".": "./src/index.ts",
+    "./reads": "./src/reads.ts",
+    "./events": "./src/events.ts",
+    "./classification": "./src/classification.ts",
+    "./inspection": "./src/inspection.ts",
+    "./deployment": "./src/deployment.ts"
+  }
+}

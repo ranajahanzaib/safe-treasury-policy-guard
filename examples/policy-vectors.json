@@ -1,0 +1,6 @@
+[
+  { "max": 10, "daily": 12, "spent": 0, "amount": 10, "allowed": true },
+  { "max": 10, "daily": 12, "spent": 0, "amount": 11, "allowed": false },
+  { "max": 10, "daily": 12, "spent": 5, "amount": 7, "allowed": true },
+  { "max": 10, "daily": 12, "spent": 5, "amount": 8, "allowed": false }
+]

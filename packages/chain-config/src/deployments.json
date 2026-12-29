@@ -1,0 +1,13 @@
+{
+  "sourceCommit": "908626e65ba37ef518a37a9dcd73c8f3dc3624da",
+  "safeVersion": "1.5.0",
+  "chainId": 11155111,
+  "singleton": {
+    "address": "0xFf51A5898e281Db6DfC7855790607438dF2ca44b",
+    "codeHash": "0xdda019cbd7c867a533a2a86e5c53434fdc50b13122b5a5ddb4a8df61b31c20f2"
+  },
+  "factory": {
+    "address": "0x14F2982D601c9458F93bd70B218933A6f8165e7b",
+    "codeHash": "0x967dae4cda22b0c9ef7f31b010bdc1ceb0af9904b0c3dc060b5302e4c18a4529"
+  }
+}
