@@ -1,55 +1,59 @@
-# Project Title
+# TreasuryGuard
 
-[![GitHub license](https://img.shields.io/badge/License-MIT-blue.svg)](./LICENSE) [![PRs Welcome](https://img.shields.io/badge/PRs-Welcome-brightgreen.svg)](./CONTRIBUTING.md)
+Experimental Safe v1.5.0 treasury policy guard and governance console.
+**Unaudited. Testnet and local development only. Never use real treasury funds.**
 
-One-line description of what this project does and who it's for.
+![TreasuryGuard overview in demo mode](docs/screenshots/overview.png)
 
-## Features
+The guard enforces direct transfer limits, recipient allowlists, asset policies,
+cooldowns and optional module restrictions. Both Safe guard routes must be
+installed for coverage. Existing token allowances can bypass the guard.
 
-- Feature one
-- Feature two
-- Feature three
+## Console walkthrough
 
-## Getting Started
+The screenshots use the console's clearly labeled demo data.
 
-### Prerequisites
+- [Spending policies](docs/screenshots/spending-policies.png) shows asset limits, usage and cooldowns.
+- [Transaction simulator](docs/screenshots/transaction-simulator.png) evaluates a proposed transfer.
+- [Activity](docs/screenshots/activity.png) displays the demo event timeline.
 
-List anything the user needs to have installed before they can use this project.
+## Run
 
-### Installation
-
-```bash
-# Clone the repository
-git clone https://github.com/username/repo-name.git
-cd repo-name
-
-# Install dependencies
-# add your install command here
-```
-
-### Usage
+Requirements are Node.js 22+, pnpm, Python 3 and Foundry 1.11.0.
 
 ```bash
-# Add your run command here
+pnpm install --frozen-lockfile
+bash scripts/bootstrap-contracts.sh
+pnpm dev
 ```
 
-## Contributing
+Open http://localhost:3000 for the offline demo. If the port is occupied,
+run `pnpm --filter dashboard exec next dev --webpack -p 3017`.
 
-We'd love to accept your patches and contributions to this project. There are just a few guidelines you need to follow.
+```bash
+pnpm build
+pnpm lint
+pnpm typecheck
+pnpm test
+cd contracts && forge test
+```
 
-### [Code of Conduct](./CODE_OF_CONDUCT.md)
+## Repository
 
-This project follows the [Contributor Covenant](https://www.contributor-covenant.org/) as its Code of Conduct, and we expect all project participants to adhere to it. Kindly read the [full guide](./CODE_OF_CONDUCT.md) to understand what actions will not be tolerated.
+- contracts/src contains the guard and disposable example token.
+- contracts/test and contracts/fork-test contain Safe integration tests.
+- contracts/script and scripts provide deployment and ABI generation.
+- apps/dashboard contains the static Next.js console.
+- packages/policy-sdk contains policy evaluation and RPC readers.
+- packages/contract-abis contains generated Foundry ABIs.
+- packages/chain-config contains supported chains and storage slots.
+- docs contains the threat model, deployment and verification guides.
 
-### [Contributing Guide](./CONTRIBUTING.md)
+See the [verification report](docs/verification-report.md) for measured results and remaining limits.
 
-Read our [contributing guide](./CONTRIBUTING.md) to learn about our development process, how to propose bug fixes and improvements, and how to build and test your changes to the project.
+See [deployment](docs/deployment.md), [testing](docs/testing.md), [architecture](docs/architecture.md), [policy semantics](docs/policy-semantics.md), [Safe integration](docs/safe-integration.md), [module coverage](docs/module-coverage.md), [supported transactions](docs/supported-transactions.md), [recovery](docs/recovery-guide.md), [threat model](docs/threat-model.md), [limitations](docs/known-limitations.md), [dependency manifest](docs/dependency-manifest.md), [gas benchmarks](docs/gas-benchmarks.md) and [analysis](docs/security-analysis.md).
 
-### Issues
-
-Feel free to submit issues and enhancement requests. Use the template provided when creating an issue to ensure your request is clear and actionable.
-
-See the open issues for a complete list of proposed features (and known issues).
+The frontend exports static assets to apps/dashboard/out for Cloudflare Workers Static Assets. No backend or database is required. Live operations prepare unsigned Safe payloads for independent review and signing.
 
 ## License & Custom Work
 
@@ -57,8 +61,8 @@ See the open issues for a complete list of proposed features (and known issues).
 [![Upwork](https://img.shields.io/badge/Upwork-Hire%20Me-14A800?style=flat&logo=upwork&logoColor=white)](https://www.upwork.com/freelancers/~01bbcf6edb91a8df5f)
 [![Contra](https://img.shields.io/badge/Contra-Hire%20Me-000000?style=flat)](https://contra.com/ranajahanzaib/)
 
-**License:** MIT, see [LICENSE](LICENSE). Free for personal, academic, and commercial use.
+**License:** MIT, see [LICENSE](LICENSE). Free for personal, academic, and commercial use. Dependencies retain their respective licenses, as described in the [threat model](docs/threat-model.md#dependency-licensing).
 
 **Author:** Rana Jahanzaib
 
-**Need this built for your stack?** Email me what you're working on: work@withrana.com
+**Need this built for your stack?** Email me what you’re working on: work@withrana.com
