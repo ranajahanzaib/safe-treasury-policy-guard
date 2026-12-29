@@ -7,7 +7,7 @@ forge test --match-path 'test/*'
 forge test --gas-report
 forge coverage --match-contract IntegrationTest --ir-minimum
 forge snapshot
-SEPOLIA_RPC_URL=https://ethereum-sepolia-rpc.publicnode.com \
+SEPOLIA_RPC_URL=https://your-archive-enabled-sepolia-rpc \
   forge test --contracts fork-test --match-path 'fork-test/*'
 ```
 
@@ -15,7 +15,9 @@ Fork block 12373986 (0xbccfe2), Sepolia, hash
 0xbdfaf416b3b172fbe40b0f3c77adbf8d71693c0ad262235fdb8d15ca4413bf4b.
 The fork verifies the official singleton runtime hash and version, then
 creates a fresh proxy and runs the integration suite. RPC access to historical
-state is required. The release workflow runs the fork explicitly.
+state is required. CI runs this check when the `SEPOLIA_RPC_URL` repository or
+organization secret is configured; use an archive-enabled endpoint. Without
+the secret, CI skips only the fork check while continuing local contract tests.
 
 The invariant exercises owner and module routes with randomized amounts and
 elapsed times. It assumes the guard remains installed, approved assets behave

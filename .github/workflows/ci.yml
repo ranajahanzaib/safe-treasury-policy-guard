@@ -18,6 +18,8 @@ jobs:
           "$(go env GOPATH)/bin/gitleaks" git . --redact --no-banner
   contracts:
     runs-on: ubuntu-latest
+    env:
+      SEPOLIA_RPC_URL: ${{ secrets.SEPOLIA_RPC_URL }}
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
       - name: Install pinned Foundry
@@ -37,12 +39,14 @@ jobs:
       - name: Unit and invariant tests
         run: cd contracts && forge test --match-path 'test/*'
       - name: Pinned Sepolia fork
-        env:
-          SEPOLIA_RPC_URL: ${{ secrets.SEPOLIA_RPC_URL || 'https://ethereum-sepolia-rpc.publicnode.com' }}
+        if: ${{ env.SEPOLIA_RPC_URL != '' }}
         run: |
           test "$(cast block 12373986 --field hash --rpc-url "$SEPOLIA_RPC_URL")" = "0xbdfaf416b3b172fbe40b0f3c77adbf8d71693c0ad262235fdb8d15ca4413bf4b"
           cd contracts
           forge test --contracts fork-test --match-path 'fork-test/*'
+      - name: Skip Sepolia fork without archive RPC
+        if: ${{ env.SEPOLIA_RPC_URL == '' }}
+        run: echo 'Set the SEPOLIA_RPC_URL repository secret to an archive-enabled Sepolia RPC to run the pinned fork test.'
       - name: Gas and coverage
         run: |
           cd contracts
